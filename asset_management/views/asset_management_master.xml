@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="asset_location_list" model="ir.ui.view">
+            <field name="name">asset location.list</field>
+            <field name="model">asset_location</field>
+            <field name="arch" type="xml">
+                <tree string="Asset Locations">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="asset_location_form" model="ir.ui.view">
+            <field name="name">asset location.form</field>
+            <field name="model">asset_location</field>
+            <field name="arch" type="xml">
+                <form string="Asset Location">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="asset_location_action" model="ir.actions.act_window">
+            <field name="name">Asset Locations</field>
+            <field name="res_model">asset_location</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="asset_location_list"/>
+        </record>
+
+        <record id="asset_building_list" model="ir.ui.view">
+            <field name="name">asset building.list</field>
+            <field name="model">asset_building</field>
+            <field name="arch" type="xml">
+                <tree string="Asset Buildings">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+        <record id="asset_building_form" model="ir.ui.view">
+            <field name="name">asset building.form</field>
+            <field name="model">asset_building</field>
+            <field name="arch" type="xml">
+                <form string="Asset Building">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="asset_building_action" model="ir.actions.act_window">
+            <field name="name">Asset Buildings</field>
+            <field name="res_model">asset_building</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="asset_building_list"/>
+        </record>
+
+        <record id="asset_floor_list" model="ir.ui.view">
+            <field name="name">asset floor.list</field>
+            <field name="model">asset_floor</field>
+            <field name="arch" type="xml">
+                <tree string="Asset Floors">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="asset_floor_form" model="ir.ui.view">
+            <field name="name">asset floor.form</field>
+            <field name="model">asset_floor</field>
+            <field name="arch" type="xml">
+                <form string="Asset Floor">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="asset_floor_action" model="ir.actions.act_window">
+            <field name="name">Asset Floors</field>
+            <field name="res_model">asset_floor</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="asset_floor_list"/>
+        </record>
+
+        <record id="asset_room_list" model="ir.ui.view">
+            <field name="name">asset room.list</field>
+            <field name="model">asset_room</field>
+            <field name="arch" type="xml">
+                <tree string="Asset Rooms">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="asset_room_form" model="ir.ui.view">
+            <field name="name">asset room.form</field>
+            <field name="model">asset_room</field>
+            <field name="arch" type="xml">
+                <form string="Asset Room">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="asset_room_action" model="ir.actions.act_window">
+            <field name="name">Asset Rooms</field>
+            <field name="res_model">asset_room</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="asset_room_list"/>
+        </record>
+
+        <record id='asset_block_list' model='ir.ui.view'>
+            <field name='name'>asset block.list</field>
+            <field name='model'>asset_block</field>
+            <field name='arch' type='xml'>
+                <tree string="Asset Blocks">
+                    <field name='name'/>
+                </tree>
+            </field>
+        </record>
+
+        <record id='asset_block_form' model='ir.ui.view'>
+            <field name='name'>asset block.form</field>
+            <field name='model'>asset_block</field>
+            <field name='arch' type='xml'>
+                <form string="Asset Block">
+                    <sheet>
+                        <group>
+                            <field name='name'/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id='asset_block_action' model='ir.actions.act_window'>
+            <field name='name'>Asset Blocks</field>
+            <field name='res_model'>asset_block</field>
+            <field name='view_mode'>tree,form</field>
+            <field name='view_id' ref='asset_block_list'/>
+        </record>
+
+        <record id='asset_name_list' model='ir.ui.view'>
+            <field name='name'>asset name.list</field>
+            <field name='model'>asset_name</field>
+            <field name='arch' type='xml'>
+                <tree string="Asset Names">
+                    <field name='name'/>
+                </tree>
+            </field>
+        </record>
+
+        <record id='asset_name_form' model='ir.ui.view'>
+            <field name='name'>asset name.form</field>
+            <field name='model'>asset_name</field>
+            <field name='arch' type='xml'>
+                <form string="Asset Name">
+                    <sheet>
+                        <group>
+                            <field name='name'/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id='asset_name_action' model='ir.actions.act_window'>
+            <field name='name'>Asset Names</field>
+            <field name='res_model'>asset_name</field>
+            <field name='view_mode'>tree,form</field>
+            <field name='view_id' ref='asset_name_list'/>
+        </record>
+
+
+        <menuitem id="menu_configuration_root" name="Configuration" parent="menu_asset_root" sequence="10"/>
+        <menuitem id="menu_asset_location" name="Locations" parent="menu_configuration_root" action="asset_location_action"/>
+        <menuitem id="menu_asset_building" name="Buildings" parent="menu_configuration_root" action="asset_building_action"/>
+        <menuitem id="menu_asset_floor" name="Floors" parent="menu_configuration_root" action="asset_floor_action"/>
+        <menuitem id="menu_asset_room" name="Rooms" parent="menu_configuration_root" action="asset_room_action"/>
+        <menuitem id="menu_asset_block" name="Blocks" parent="menu_configuration_root" action="asset_block_action"/>
+        <menuitem id="menu_asset_name" name="Asset Names" parent="menu_configuration_root" action="asset_name_action"/>
+
+    </data>
+</odoo>

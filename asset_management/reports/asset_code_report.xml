@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Report Action -->
+    <report 
+        id="asset_code_report_action"
+        model="asset_asset"
+        string="Print Asset Code Label"
+        report_type="qweb-pdf"
+        name="asset_management.asset_code_report"
+        file="asset_management.asset_code_report"
+    />
+
+    <!-- QWeb Template -->
+    <template id="asset_code_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <main class="page" style="text-align: center;">
+                    <div style="border: 1px solid #000; padding: 20px; display: inline-block; margin: 10px; min-width:200px;">
+                        <div style="font-size: 35px; font-weight: bold; color: darkred; text-transform: uppercase;">
+                        <t t-esc="doc.company_id.name or ''"/>
+                    </div>
+                    <br/>
+                    <div style="font-size: 40px; font-weight: bold;">
+                        <t t-esc="doc.asset_code"/>
+                    </div>
+                    <br/>
+                    </div>
+                </main>
+            </t>
+        </t>
+    </template>
+</odoo>
+
+
+<!-- <div style="border: 1px solid #000; padding: 20px; display: inline-block; margin: 10px; min-width:200px;">
+                        <div style="font-size: 35px; font-weight: bold; color: darkred; text-transform: uppercase;">
+                        <t t-esc="doc.company_id.name or ''"/>
+                    </div>
+                    <br/>
+                    <div style="font-size: 40px; font-weight: bold;">
+                        <t t-esc="doc.asset_code"/>
+                    </div>
+                    <br/>
+                    </div> -->

@@ -1,0 +1,103 @@
+<odoo>
+    <data>
+      <record id="view_asset_form" model="ir.ui.view">
+            <field name="name">asset_asset.form</field>
+            <field name="model">asset_asset</field>
+            <field name="arch" type="xml">
+                <form string="Asset">
+                    <sheet>
+                        <group>
+                            <group name="group_left" string="Details">
+                                <field name="asset_code" readonly="1"/> 
+                                <field name="name"/>
+                                <field name="category_id"/>
+                                <field name="vendor_id"/>
+                                <field name="model_number"/>
+                                <field name="serial_number"/>
+                                <field name="invoice_reference"/>
+                                <field name="location_id"/>
+                                <field name="building_id"/>
+                                <field name="block_id"/>
+                                <field name="floor_id"/>
+                                <field name="room_id"/>
+                                <field name="remarks"/>
+                            </group>
+                            <group name="group_right" string="Additional Info">
+                                <field name="warranty_start"/>
+                                <field name="warranty_end"/>
+                                <field name="value"/>
+                                <field name="purchase_date"/>
+                                <field name="state" readonly="1"/>
+                                <field name="current_employee" readonly="1"/>
+                                <field name="no_due" readonly="1"/>
+
+                              
+                            </group>                      
+                        </group>
+                        <notebook>
+                            <page string="Allocations">
+                                <field name="allocation_ids">
+                                    <tree editable="bottom">
+                                        <field name="employee_id"/>
+                                        <field name="allocation_date"/>
+                                        <field name="return_date"/>
+                                        <field name="is_damaged"/>
+                                        <field name="damage_amount"/>
+                                        <field name="no_due_issued"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button name="action_activate" type="object" string="Activate"
+                                attrs="{'invisible': [('state','!=','draft')]}"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_asset_tree" model="ir.ui.view">
+            <field name="name">asset_asset.tree</field>
+            <field name="model">asset_asset</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="asset_code"/> <!-- Changed from sticker_code -->
+                    <field name="name"/>
+                    <field name="category_id"/>
+                    <field name="vendor_id"/>
+                    <field name="model_number"/>
+                    <field name="serial_number"/>
+                    <field name="warranty_end"/>
+                    <field name="state"/>
+                    <field name="current_employee"/>
+                    <field name="no_due"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_asset_asset" model="ir.actions.act_window">
+            <field name="name">Assets</field>
+            <field name="res_model">asset_asset</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_asset_tree"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Manage your assets here.
+                </p>
+            </field>
+        </record>
+
+        <record id="seq_asset_code" model="ir.sequence">
+            <field name="name">Asset Code</field>
+            <field name="code">asset.code</field>
+            <field name="prefix">ASSET/</field> <!-- Optional prefix -->
+            <field name="padding">5</field> <!-- Number padding -->
+            <field name="company_id" eval="False"/> <!-- Optional if multi-company -->
+        </record>
+
+        <menuitem id="menu_asset_root" name="Assets Management"/>
+        <menuitem id="menu_asset_management" name="Asset Management" parent="menu_asset_root"/>
+        <menuitem id="menu_assets" name="Assets" parent="menu_asset_management" action="action_asset_asset"/>
+    </data>
+</odoo>

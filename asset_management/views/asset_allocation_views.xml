@@ -1,0 +1,50 @@
+<odoo>
+    <record id="view_asset_allocation_form" model="ir.ui.view">
+        <field name="name">asset_allocation.form</field>
+        <field name="model">asset_allocation</field>
+        <field name="arch" type="xml">
+            <form string="Asset Allocation">
+                <sheet>
+                    <group>
+                        <field name="asset_id"/>
+                        <field name="employee_id"/>
+                        <field name="allocation_date"/>
+                        <field name="return_date"/>
+                        <field name="is_damaged"/>
+                        <field name="damage_amount"/>
+                        <field name="no_due_issued"/>
+                    </group>
+                    <footer>
+                        <button name="mark_returned" string="Mark Returned" type="object"
+                                attrs="{'invisible': [('return_date', '!=', False)]}"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_allocation_tree" model="ir.ui.view">
+        <field name="name">asset_allocation.tree</field>
+        <field name="model">asset_allocation</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="asset_id"/>
+                <field name="employee_id"/>
+                <field name="allocation_date"/>
+                <field name="return_date"/>
+                <field name="is_damaged"/>
+                <field name="damage_amount"/>
+                <field name="no_due_issued"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_allocations" model="ir.actions.act_window">
+        <field name="name">Asset Allocations</field>
+        <field name="res_model">asset_allocation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_allocations" name="Allocations" parent="menu_asset_management" action="action_allocations"/>
+
+</odoo>
