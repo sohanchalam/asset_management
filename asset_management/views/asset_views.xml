@@ -99,5 +99,6 @@
         <menuitem id="menu_asset_root" name="Assets Management"/>
         <menuitem id="menu_asset_management" name="Asset Management" parent="menu_asset_root"/>
         <menuitem id="menu_assets" name="Assets" parent="menu_asset_management" action="action_asset_asset"/>
+        
     </data>
 </odoo>
